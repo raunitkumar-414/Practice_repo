@@ -1,29 +1,25 @@
 import java.util.Scanner;
 
 public class Main {
-    public static void main (String [] args){
-
+    public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+        int t0 =0; int t1= 1;
 
-        Car car1 = new Car("Toyota", "Red", 1500000);
-        Car car2 = new Car("Thar", "Black", 2000000);
+        System.out.println("how many number do you want in Fibonacci series : ");
+        int target = scanner.nextInt();
 
-        System.out.println(car1.brand + " " + car1.colour + " " + car1.price);
-        System.out.println(car2.brand + " " + car2.colour + " " + car2.price);
+        System.out.println("Fibonacci Series is : ");
+        System.out.println("1 = " + t0);
+        System.out.println("2 = " + t1);
 
-        System.out.print("Do you start car1's engine or car's 2, 1 for car's 1 & 2 for car's 2 : ");
-        int choice = scanner.nextInt();
+        for (int i=0; i<=target-3; i++){
+            int next_term = t0+t1;
+            System.out.println( i+3 + " = " + next_term );
+            t0 =t1;
+            t1 = next_term;
 
-        if (choice == 1){
-            System.out.println("car1");
-            car1.engineStarts();
+
         }
-        else if (choice == 2) {
-            System.out.println("car2");
-            car2.engineStarts();}
-        else{
-            System.out.println("invalid choice");
-        }
-
+        scanner.close();
     }
 }
