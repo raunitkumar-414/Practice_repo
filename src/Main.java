@@ -3,23 +3,23 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        int t0 =0; int t1= 1;
+        int count = 0;
 
-        System.out.println("how many number do you want in Fibonacci series : ");
-        int target = scanner.nextInt();
+        System.out.println("Enter a Number : ");
+        int number = scanner.nextInt();
 
-        System.out.println("Fibonacci Series is : ");
-        System.out.println("1 = " + t0);
-        System.out.println("2 = " + t1);
-
-        for (int i=0; i<=target-3; i++){
-            int next_term = t0+t1;
-            System.out.println( i+3 + " = " + next_term );
-            t0 =t1;
-            t1 = next_term;
+        System.out.println("Enter a Target Number you want to search in number : ");
+        int targetnumber = scanner.nextInt();
 
 
+        while (number > 0){
+            int remainder = number %10;
+            if (remainder == targetnumber){
+                count++;
+            }
+            number = number/10;
         }
+        System.out.println("the target number " + targetnumber + " comes " + count + " times");
         scanner.close();
     }
 }
